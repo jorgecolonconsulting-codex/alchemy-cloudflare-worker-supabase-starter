@@ -1,4 +1,22 @@
 import { drizzle } from "drizzle-orm/node-postgres";
 import { env } from "cloudflare:workers";
+import { Pool } from "pg";
+import * as authSchema from "./schema/auth";
 
-export const db = drizzle(env.DATABASE_URL || "");
+const connectionString = env.DATABASE_URL;
+
+if (!connectionString) {
+	throw new Error("DATABASE_URL is not configured");
+}
+
+const pool = new Pool({
+	connectionString,
+});
+
+export const db = drizzle({
+	client: pool,
+	schema: authSchema,
+	
+});
+
+export const connection = pool;
