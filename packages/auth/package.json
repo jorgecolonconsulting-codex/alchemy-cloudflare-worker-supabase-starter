@@ -15,17 +15,18 @@
     "build": "tsdown"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^4.20251011.0",
     "tsdown": "catalog:"
   },
   "peerDependencies": {
     "typescript": "^5"
   },
   "dependencies": {
-    "better-auth": "catalog:",
+    "@my-better-t-app/db": "workspace:*",
     "@polar-sh/better-auth": "catalog:",
     "@polar-sh/sdk": "^0.34.16",
+    "better-auth": "catalog:",
     "dotenv": "catalog:",
-    "zod": "catalog:",
-    "@my-better-t-app/db": "workspace:*"
+    "zod": "catalog:"
   }
 }

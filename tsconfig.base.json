@@ -17,6 +17,9 @@
 		"noUnusedLocals": true,
 		"noUnusedParameters": true,
 		"noFallthroughCasesInSwitch": true,
+		"sourceMap": true,
+		"inlineSources": true,
+		"sourceRoot": "/",
 		"types": ["node", "@cloudflare/workers-types"]
 	}
 }
