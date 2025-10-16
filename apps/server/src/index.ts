@@ -11,7 +11,7 @@ import { logger } from "hono/logger";
 
 const app = new Hono();
 
-app.get("/favicon.ico", (c) => c.text("", 204));
+app.get("/favicon.ico", (c) => c.text("", undefined));
 app.use(logger());
 app.use(
   "/*",
