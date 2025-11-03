@@ -4,7 +4,9 @@
   "type": "module",
   "scripts": {
     "build": "react-router build",
-    "dev": "react-router dev",
+    "dev": "alchemy dev --app web",
+    "deploy": "alchemy deploy --app web",
+    "destroy": "alchemy destroy --app web",
     "start": "react-router-serve ./build/server/index.js",
     "typecheck": "react-router typegen && tsc"
   },
@@ -12,6 +14,7 @@
     "@ai-sdk/react": "^2.0.39",
     "@my-better-t-app/api": "workspace:*",
     "@my-better-t-app/auth": "workspace:*",
+    "server": "workspace:*",
     "@polar-sh/better-auth": "catalog:",
     "@react-router/fs-routes": "^7.6.1",
     "@react-router/node": "^7.6.1",

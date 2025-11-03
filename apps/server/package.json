@@ -2,13 +2,23 @@
   "name": "server",
   "main": "src/index.ts",
   "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./alchemy": {
+      "import": "./alchemy.run.ts",
+      "types": "./alchemy.run.ts"
+    }
+  },
   "scripts": {
     "build": "tsdown",
     "check-types": "tsc -b",
     "compile": "bun build --compile --minify --sourcemap --bytecode ./src/index.ts --outfile server",
-    "dev": "alchemy dev --inspect true",
-    "deploy": "alchemy deploy",
-    "destroy": "alchemy destroy"
+    "dev": "env DEBUG=true alchemy dev --app server --inspect",
+    "deploy": "alchemy deploy --app server",
+    "destroy": "alchemy destroy --app server"
   },
   "dependencies": {
     "hono": "catalog:",

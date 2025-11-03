@@ -8,18 +8,21 @@
   ],
   "scripts": {
     "check": "biome check --write .",
-    "dev": "alchemy dev",
+    "dev": "turbo dev",
     "build": "turbo build",
     "check-types": "turbo check-types",
-    "dev:native": "turbo -F native dev",
     "dev:web": "turbo -F web dev",
     "dev:server": "turbo -F server dev",
+    "deploy": "turbo deploy",
+    "deploy:web": "turbo -F web deploy",
+    "deploy:server": "turbo -F server deploy",
+    "destroy": "turbo destroy",
+    "destroy:web": "turbo -F web destroy",
+    "destroy:server": "turbo -F server destroy",
     "db:push": "turbo -F @my-better-t-app/db db:push",
     "db:studio": "turbo -F @my-better-t-app/db db:studio",
     "db:generate": "turbo -F @my-better-t-app/db db:generate",
-    "db:migrate": "turbo -F @my-better-t-app/db db:migrate",
-    "deploy": "alchemy deploy",
-    "destroy": "alchemy destroy"
+    "db:migrate": "turbo -F @my-better-t-app/db db:migrate"
   },
   "dependencies": {
     "dotenv": "^17.2.2",

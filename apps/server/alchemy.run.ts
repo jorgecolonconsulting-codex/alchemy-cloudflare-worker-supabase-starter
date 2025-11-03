@@ -1,28 +1,20 @@
+import path from "node:path";
 import alchemy from "alchemy";
-import { ReactRouter, Worker } from "alchemy/cloudflare";
+import { Worker } from "alchemy/cloudflare";
 import { config } from "dotenv";
 
-config({ path: "./.env" });
-config({ path: "./apps/web/.env" });
-config({ path: "./apps/server/.env" });
+config({ path: path.join(import.meta.dirname, ".env") });
 
-const app = await alchemy("my-better-t-app");
-
-export const web = await ReactRouter("web", {
-  cwd: "apps/web",
-  bindings: {
-    VITE_SERVER_URL: process.env.VITE_SERVER_URL || "",
-  },
-  dev: {
-    command: "pnpm run dev",
-  },
-});
+const app = await alchemy("server");
 
 export const server = await Worker("server", {
-  cwd: "apps/server",
-  entrypoint: "src/index.ts",
+  cwd: import.meta.dirname,
+  entrypoint: path.join(import.meta.dirname, "src", "index.ts"),
   compatibility: "node",
   sourceMap: true,
+  bundle: {
+    sourcemap: "inline",
+  },
   bindings: {
     DATABASE_URL: alchemy.secret(process.env.DATABASE_URL),
     CORS_ORIGIN: process.env.CORS_ORIGIN || "",
@@ -39,7 +31,6 @@ export const server = await Worker("server", {
   },
 });
 
-console.log(`Web    -> ${web.url}`);
 console.log(`Server -> ${server.url}`);
 
 await app.finalize();
